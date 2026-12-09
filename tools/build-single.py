@@ -9,5 +9,6 @@ def inl(m):
     code=esc((r/src).read_text())
     return tag.replace(' src="%s"'%src,'').replace('></script>','>'+code+'</script>')
 h=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>',inl,h)
+h=re.sub(r'<link[^>]*(manifest|icons/)[^>]*>\n?','',h)
 (r/'dist').mkdir(exist_ok=True);(r/'dist/rubik-solver.html').write_text(h)
 print(len(h))
