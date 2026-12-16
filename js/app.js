@@ -480,6 +480,17 @@
     if (i > 0) c.move(S.moves.slice(0, i).join(' '));
     return c.asString();
   }
+  function renderQuick(nxt) {
+    var f = nxt ? nxt[0] : 'R', suf = nxt ? nxt.slice(1) : '', cur = suf === "'" ? 1 : (suf === '2' ? 2 : 0);
+    var it = [['', 'ตามเข็ม', '90°'], ["'", 'ทวนเข็ม', '90°'], ['2', 'ครึ่งรอบ', '180°']];
+    var h = '<div class="qt">อ่านเร็ว</div><div class="qrow">' +
+      '<div class="qi"><b>ตัวอักษร</b>บอกด้านที่หมุน<br>สีป้าย = สีศูนย์กลางด้านนั้น</div>' +
+      '<div class="qi"><b>มองเข้าหา</b>ด้านนั้นแล้วหมุน<br>ลูกศรบนโมเดลบอกทิศ</div></div><div class="qrow three">';
+    it.forEach(function (x, k) {
+      h += '<div class="qi' + (k === cur && nxt ? ' on' : '') + '">' + tileHtml(f + x[0], 'sm') + '<span><b>' + x[1] + '</b> ' + x[2] + '</span></div>';
+    });
+    $('#quick').innerHTML = h + '</div>';
+  }
   function renderSolve() {
     var n = S.moves.length, i = S.idx;
     var st = stateAt(i);
@@ -488,6 +499,7 @@
       return hexOf(FACES.indexOf(ch));
     });
     var nxt = i < n ? S.moves[i] : null;
+    renderQuick(nxt);
     var ctr = nxt ? (nxt.slice(1) === "'" ? '↺' : (nxt.slice(1) === '2' ? '2' : '↻')) : '';
     solveNet.set(colors, nxt ? { hl: nxt[0], ctrText: ctr } : {});
     cubeS.colors(colors);

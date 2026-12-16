@@ -218,3 +218,13 @@ details.card[open]>summary{margin-bottom:8px}
 .gtab td .m.sm{margin:0}
 .gtab .cnt{white-space:nowrap}
 @media (max-width:420px){.gcards.three{grid-template-columns:repeat(3,1fr)}}
+
+.quick{padding:10px 12px;font-size:13px;line-height:1.35}
+.quick .qt{font-weight:800;margin-bottom:6px}
+.quick .qrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.quick .qrow.three{grid-template-columns:repeat(3,1fr);margin:0}
+.quick .qi{background:#f3efe4;border-radius:10px;padding:6px 8px}
+.quick .qi b{display:block}
+.quick .three .qi{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;border:2px solid transparent}
+.quick .three .qi.on{border-color:#1f6feb;background:#e8f0ff}
+.quick .three .qi span b{display:inline}
