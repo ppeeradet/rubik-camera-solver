@@ -635,7 +635,7 @@
     $('#tab3d').onclick = function () { tab(true); };
     $('#tabNet').onclick = function () { tab(false); };
     if (window.RCSGuide) {
-      RCSGuide.render($('#guideBody'));
+      RCSGuide.render($('#guideBody')); RCSGuide.renderRead($('#readBody')); RCSGuide.renderRead($('#readBodyHome'));
       var gc = makeCube3d($('#guideCube'), $('#guideScene'), null), gcol = [], lab = { U: 'บน', R: 'ขวา', F: 'หน้า', D: 'ล่าง', L: 'ซ้าย', B: 'หลัง' };
       FACES.forEach(function (f, fi) {
         for (var j = 0; j < 9; j++) gcol[fi * 9 + j] = COLORS[DEFAULT_SCHEME[f]].hex;
